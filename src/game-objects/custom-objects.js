@@ -1,15 +1,15 @@
-import { ASSET_KEYS } from './assets.js';
+import { ASSET_KEYS } from '../common/assets.js';
 import { SCENE_KEYS } from '../common/scene-keys.js';
 
 class ParticleDrag extends Phaser.GameObjects.Particles.ParticleProcessor {
-    constructor(retention = 0.90) {
-        super();
-        this.retention = retention;
-    }
-    update(particle) {
-        particle.velocityX *= this.retention;
-        particle.velocityY *= this.retention;
-    }
+	constructor(retention = 0.90) {
+		super();
+		this.retention = retention;
+	}
+	update(particle) {
+		particle.velocityX *= this.retention;
+		particle.velocityY *= this.retention;
+	}
 }
 
 export class Item extends Phaser.GameObjects.Container {
@@ -24,7 +24,7 @@ export class Item extends Phaser.GameObjects.Container {
 			speed: { max: 1000, min: 100 },
 			angle: { min: -180, max: 180 },
 			lifespan: { min: 100, max: 1000 },
-			scale: { min: 0.01, max: 0.3},
+			scale: { min: 0.01, max: 0.3 },
 			alpha: { start: 0.5, end: 0.0 },
 			emitting: false,
 		});
@@ -32,22 +32,22 @@ export class Item extends Phaser.GameObjects.Container {
 
 		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.SQUARES, scene.color).setScale(0.875);
 		this.spriteObject.rotation += Phaser.Math.FloatBetween(-0.5, 0.5);
-		
+
 		let textColor;
 		if (color.startsWith("dark")) {
 			textColor = "#FFFFFF";
-			}
+		}
 		else {
 			textColor = "#0E0F23";
-			}
+		}
 
 		this.textObject = scene.add.text(
-			0, 
-			0, 
-			`${number}${letter.toUpperCase()}`, 
+			0,
+			0,
+			`${number}${letter.toUpperCase()}`,
 			{
-				fontFamily: "Tengoku", 
-				fontSize: 96, 
+				fontFamily: "Tengoku",
+				fontSize: 96,
 				color: textColor,
 			}
 		).setOrigin(0.5);
@@ -86,18 +86,18 @@ export class AcceptButton extends Phaser.GameObjects.Container {
 
 		this.hovered = false;
 
-		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.ACCEPT_BUTTON).setScale(1 , 1).setInteractive();
+		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.ACCEPT_BUTTON).setScale(1, 1).setInteractive();
 		this.spriteObject.on('pointerover', () => this.hovered = true);
 		this.spriteObject.on('pointerout', () => this.hovered = false);
 		this.spriteObject.on('pointerdown', () => this.press());
 
 		this.textObject = scene.add.text(
-			0, 
-			0, 
-			"Accept", 
+			0,
+			0,
+			"Accept",
 			{
-				fontFamily: "Tengoku", 
-				fontSize: 48, 
+				fontFamily: "Tengoku",
+				fontSize: 48,
 				color: "#FFFFFF",
 			}
 		).setOrigin(0.5);
@@ -132,18 +132,18 @@ export class RejectButton extends Phaser.GameObjects.Container {
 
 		this.hovered = false;
 
-		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.REJECT_BUTTON).setScale(1 , 1).setInteractive();
+		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.REJECT_BUTTON).setScale(1, 1).setInteractive();
 		this.spriteObject.on('pointerover', () => this.hovered = true);
 		this.spriteObject.on('pointerout', () => this.hovered = false);
 		this.spriteObject.on('pointerdown', () => this.press());
 
 		this.textObject = scene.add.text(
-			0, 
-			0, 
-			"Reject", 
+			0,
+			0,
+			"Reject",
 			{
-				fontFamily: "Tengoku", 
-				fontSize: 48, 
+				fontFamily: "Tengoku",
+				fontSize: 48,
 				color: "#FFFFFF",
 			}
 		).setOrigin(0.5);
@@ -178,18 +178,18 @@ export class GenericButton extends Phaser.GameObjects.Container {
 
 		this.hovered = false;
 
-		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.GENERIC_BUTTON).setScale(1 , 1).setInteractive();
+		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.GENERIC_BUTTON).setScale(1, 1).setInteractive();
 		this.spriteObject.on('pointerover', () => this.hovered = true);
 		this.spriteObject.on('pointerout', () => this.hovered = false);
 		this.spriteObject.on('pointerdown', () => this.press());
 
 		this.textObject = scene.add.text(
-			0, 
-			0, 
-			text, 
+			0,
+			0,
+			text,
 			{
-				fontFamily: "Tengoku", 
-				fontSize: 48, 
+				fontFamily: "Tengoku",
+				fontSize: 48,
 				color: "#FFFFFF",
 			}
 		).setOrigin(0.5);
@@ -282,12 +282,12 @@ export class Flash extends Phaser.GameObjects.Container {
 		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.FLASHES, frame).setScale(2).setOrigin(0.75, 0.5).setInteractive(); // block accept/reject inputs
 
 		this.textObject = scene.add.text(
-			0, 
-			0, 
-			text, 
+			0,
+			0,
+			text,
 			{
-				fontFamily: "Tengoku", 
-				fontSize: 96, 
+				fontFamily: "Tengoku",
+				fontSize: 96,
 				color: "#FFFFFF",
 			}
 		).setOrigin(0.5);
@@ -314,23 +314,23 @@ export class Flash extends Phaser.GameObjects.Container {
 
 
 function weightedRandom(items, weightsInput) {
-    var i;
+	var i;
 	let weights = [...weightsInput];
 
-    for (i = 1; i < weights.length; i++)
-        weights[i] += weights[i - 1];
-    
-    var random = Math.random() * weights[weights.length - 1];
-    
-    for (i = 0; i < weights.length; i++)
-        if (weights[i] > random)
-            break;
-    
-    return items[i];
+	for (i = 1; i < weights.length; i++)
+		weights[i] += weights[i - 1];
+
+	var random = Math.random() * weights[weights.length - 1];
+
+	for (i = 0; i < weights.length; i++)
+		if (weights[i] > random)
+			break;
+
+	return items[i];
 }
 
 
-import { Default, Is, IsAndIs, IsAndNot, IsNorIs, IsXorIs, AtLeastTwo, Consecutive, NoConsecutive, ExclusivePair, ContiguousBlocks } from '../common/rule.js';
+import { Default, Is, IsAndIs, IsAndNot, IsNorIs, IsXorIs, AtLeastTwo, Consecutive, NoConsecutive, ExclusivePair, ContiguousBlocks } from '../classes/rule.js';
 
 
 export class RuleList extends Phaser.GameObjects.Container {
@@ -378,14 +378,14 @@ export class RuleList extends Phaser.GameObjects.Container {
 		this.tutorial = tutorial
 
 		this.textObject = this.scene.add.rexBBCodeText(
-			0, 
-			0, 
-			"", 
+			0,
+			0,
+			"",
 			{
-				fontFamily: "Tengoku", 
-				fontSize:24, color: "#0E0F23", 
+				fontFamily: "Tengoku",
+				fontSize: 24, color: "#0E0F23",
 				wordWrap: {
-				width: this.WORD_WRAP_WIDTH,
+					width: this.WORD_WRAP_WIDTH,
 				},
 			},
 		);
@@ -420,7 +420,7 @@ export class RuleList extends Phaser.GameObjects.Container {
 			this.revealScrollBar();
 		})
 	}
-	
+
 	update() {
 		if (this.targetPosY < this.textMinY) {
 			this.targetPosY = (this.textMinY - this.targetPosY) * this.LERP + this.targetPosY;
@@ -463,13 +463,13 @@ export class RuleList extends Phaser.GameObjects.Container {
 		const effectiveRuleTypes = [...this.RULE_TYPES];
 		let effectiveWeights;
 		if (!this.tutorial) {
-			while(difficulty >= this.RULE_TYPES_DIFFICULTY_RANGES[weightsIndex]) {
+			while (difficulty >= this.RULE_TYPES_DIFFICULTY_RANGES[weightsIndex]) {
 				weightsIndex += 1;
 			}
 			effectiveWeights = [...this.RULE_TYPES_WEIGHTS[weightsIndex]];
 		}
 		else {
-			while(difficulty >= this.RULE_TYPES_DIFFICULTY_RANGES_TUTORIAL[weightsIndex]) {
+			while (difficulty >= this.RULE_TYPES_DIFFICULTY_RANGES_TUTORIAL[weightsIndex]) {
 				weightsIndex += 1;
 			}
 			effectiveWeights = [...this.RULE_TYPES_WEIGHTS_TUTORIAL[weightsIndex]]
@@ -477,19 +477,19 @@ export class RuleList extends Phaser.GameObjects.Container {
 
 		// prevent same rule type from being selected consecutively
 		const lastRule = this.rules[this.ruleCount - 1];
-		const lastRuleName = lastRule.constructor.name ;
-		if (lastRuleName  != "Default") {
+		const lastRuleName = lastRule.constructor.name;
+		if (lastRuleName != "Default") {
 			let lastRuleIndex = 0
 			while (lastRuleName != effectiveRuleTypes[lastRuleIndex].name) {
 				lastRuleIndex += 1;
 			}
-			
+
 			if (lastRuleIndex < effectiveWeights.length) {
 				effectiveRuleTypes.splice(lastRuleIndex, 1);
 				effectiveWeights.splice(lastRuleIndex, 1);
 			}
 		}
-		
+
 
 		const ruleType = weightedRandom(effectiveRuleTypes, effectiveWeights);
 		const numAccept = this.getActionCount("accept");
@@ -537,7 +537,7 @@ export class RuleList extends Phaser.GameObjects.Container {
 
 	get text() {
 		let result
-		
+
 		if (!this.tutorial) {
 			if (this.ruleCount < 3) {
 				result = "The timer starts after you choose correctly. Get a high score!\n\n";
@@ -548,16 +548,16 @@ export class RuleList extends Phaser.GameObjects.Container {
 		}
 		else {
 			result = "TUTORIAL MODE"
-						+ "\n------------"
-						+ "\nWelcome to the tutorial!"
-						+ "\n1. Follow the first rule from bottom to top that applies."
-						+ "\n2. New rules will be added to the bottom of this list."
-						+ "\n3. In tutorial mode, there is no timer."
-						+ "\n\nScore 150 (or hold the top-left button) to exit the tutorial.\n\n";
+				+ "\n------------"
+				+ "\nWelcome to the tutorial!"
+				+ "\n1. Follow the first rule from bottom to top that applies."
+				+ "\n2. New rules will be added to the bottom of this list."
+				+ "\n3. In tutorial mode, there is no timer."
+				+ "\n\nScore 150 (or hold the top-left button) to exit the tutorial.\n\n";
 		}
 
 		for (let i = 0; i < this.ruleCount; i++) {
-			if (i > 0){
+			if (i > 0) {
 				result += "\n\n";
 			}
 
@@ -628,7 +628,7 @@ export class RuleList extends Phaser.GameObjects.Container {
 				this.propertiesList.push([color, number, letter]);
 			}
 		}
-		
+
 		return this.propertiesList.pop();
 	}
 }

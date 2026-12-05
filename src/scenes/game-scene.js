@@ -1,4 +1,4 @@
-import { Item, AcceptButton, RejectButton, Flash, RuleList, LoadingFrame, MiniRestartButton } from '../common/custom-objects.js';
+import { Item, AcceptButton, RejectButton, Flash, RuleList, LoadingFrame, MiniRestartButton } from '../game-objects/custom-objects.js';
 import { SCENE_KEYS } from '../common/scene-keys.js';
 import { ASSET_KEYS } from '../common/assets.js';
 

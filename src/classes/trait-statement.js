@@ -15,7 +15,7 @@ class Statement {
 			const statementType = Phaser.Utils.Array.GetRandom(["darkShade", "lightShade", "colorShade"]);
 
 			switch (statementType) {
-				case "darkShade":	
+				case "darkShade":
 					this.validAnswers = ["darkRed", "darkGreen", "darkBlue"];
 					this.text = "is a dark color";
 					break;
@@ -37,7 +37,7 @@ class Statement {
 			const statementType = Phaser.Utils.Array.GetRandom(["prime", "odd", "even", "perfectSquare", "moreThanOrEqual5", "lessThan5"]);
 
 			switch (statementType) {
-				case "prime":	
+				case "prime":
 					this.validAnswers = [2, 3, 5, 7];
 					this.text = "is prime";
 					break;
@@ -67,7 +67,7 @@ class Statement {
 			const statementType = Phaser.Utils.Array.GetRandom(["vowel", "consonant", "fromWord"]);
 
 			switch (statementType) {
-				case "consonant":	
+				case "consonant":
 					this.validAnswers = ["b", "c", "d", "f", "g", "h"];
 					this.text = "is a consonant";
 					break;
@@ -92,7 +92,7 @@ class Trait {
 	}
 }
 
-export class TraitStatement { 
+export class TraitStatement {
 	constructor() {
 		this.trait = new Trait();
 		this.statement = new Statement(this.trait.type);
@@ -104,8 +104,7 @@ export class TraitStatement {
 
 	isValidFor(color, number, letter) {
 		let answer;
-		switch(this.trait.type)
-		{
+		switch (this.trait.type) {
 			case "color":
 				answer = color;
 				break;

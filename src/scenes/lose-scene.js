@@ -1,4 +1,4 @@
-import { GenericButton, Flash, LoadingFrame } from '../common/custom-objects.js';
+import { GenericButton, Flash, LoadingFrame } from '../game-objects/custom-objects.js';
 import { SCENE_KEYS } from '../common/scene-keys.js';
 import { ASSET_KEYS } from '../common/assets.js';
 

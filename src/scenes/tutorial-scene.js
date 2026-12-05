@@ -6,7 +6,7 @@ import {
     RuleList,
     LoadingFrame,
     MiniRestartButton
-} from '../common/custom-objects.js';
+} from '../game-objects/custom-objects.js';
 import {
     SCENE_KEYS
 } from '../common/scene-keys.js';

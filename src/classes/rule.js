@@ -1,4 +1,4 @@
-import { TraitStatement } from '../common/traitstatement.js';
+import { TraitStatement } from './trait-statement.js';
 
 
 class Rule {
@@ -36,7 +36,7 @@ class Rule {
 			do {
 				newTraitStatement = new TraitStatement()
 				attempts -= 1;
-			} 
+			}
 			while (newTraitStatement.text == this.traitStatements[lastIndex].text && attempts > 0)
 
 			this.traitStatements.push(newTraitStatement);
@@ -199,8 +199,8 @@ export class Consecutive extends Rule {
 		const traitStatementsResults = this.getTraitStatementResults(color, number, letter);
 
 		let met = false;
-		for(let i = 1; i < 4; i++) {
-			if(traitStatementsResults[i - 1] && traitStatementsResults[i]) {
+		for (let i = 1; i < 4; i++) {
+			if (traitStatementsResults[i - 1] && traitStatementsResults[i]) {
 				met = true;
 				break;
 			}
@@ -213,11 +213,11 @@ export class Consecutive extends Rule {
 	}
 
 	get text() {
-		return 	`${this.actionText} if there are at least 2 consecutive true statements from the following:`
-				+ `\n- ${this.traitStatements[0].text}`
-				+ `\n- ${this.traitStatements[1].text}`
-				+ `\n- ${this.traitStatements[2].text}`
-				+ `\n- ${this.traitStatements[3].text}`;
+		return `${this.actionText} if there are at least 2 consecutive true statements from the following:`
+			+ `\n- ${this.traitStatements[0].text}`
+			+ `\n- ${this.traitStatements[1].text}`
+			+ `\n- ${this.traitStatements[2].text}`
+			+ `\n- ${this.traitStatements[3].text}`;
 	}
 }
 
@@ -231,8 +231,8 @@ export class NoConsecutive extends Rule {
 		const traitStatementsResults = this.getTraitStatementResults(color, number, letter);
 
 		let met = true;
-		for(let i = 1; i < 4; i++) {
-			if(traitStatementsResults[i - 1] && traitStatementsResults[i]) {
+		for (let i = 1; i < 4; i++) {
+			if (traitStatementsResults[i - 1] && traitStatementsResults[i]) {
 				met = false;
 				break;
 			}
@@ -245,11 +245,11 @@ export class NoConsecutive extends Rule {
 	}
 
 	get text() {
-		return 	`${this.actionText} if there are no consecutive true statements from the following:`
-				+ `\n- ${this.traitStatements[0].text}`
-				+ `\n- ${this.traitStatements[1].text}`
-				+ `\n- ${this.traitStatements[2].text}`
-				+ `\n- ${this.traitStatements[3].text}`;
+		return `${this.actionText} if there are no consecutive true statements from the following:`
+			+ `\n- ${this.traitStatements[0].text}`
+			+ `\n- ${this.traitStatements[1].text}`
+			+ `\n- ${this.traitStatements[2].text}`
+			+ `\n- ${this.traitStatements[3].text}`;
 	}
 }
 
@@ -265,9 +265,9 @@ export class ContiguousBlocks extends Rule {
 		let met = true;
 		let transitions = 1;
 
-		for(let i = 1; i < 4; i++) {
-			if(traitStatementsResults[i] != traitStatementsResults[i - 1]) {
-				if(transitions > 0) {
+		for (let i = 1; i < 4; i++) {
+			if (traitStatementsResults[i] != traitStatementsResults[i - 1]) {
+				if (transitions > 0) {
 					transitions -= 1;
 				}
 				else {
@@ -284,11 +284,11 @@ export class ContiguousBlocks extends Rule {
 	}
 
 	get text() {
-		return 	`${this.actionText} if at most 2 contiguous blocks of truth values form from the following:`
-				+ `\n- ${this.traitStatements[0].text}`
-				+ `\n- ${this.traitStatements[1].text}`
-				+ `\n- ${this.traitStatements[2].text}`
-				+ `\n- ${this.traitStatements[3].text}`;
+		return `${this.actionText} if at most 2 contiguous blocks of truth values form from the following:`
+			+ `\n- ${this.traitStatements[0].text}`
+			+ `\n- ${this.traitStatements[1].text}`
+			+ `\n- ${this.traitStatements[2].text}`
+			+ `\n- ${this.traitStatements[3].text}`;
 	}
 }
 
@@ -311,8 +311,8 @@ export class ExclusivePair extends Rule {
 	}
 
 	get text() {
-		return 	`${this.actionText} if either are true, unless both are:`
-				+ `\n- ${this.traitStatements[0].text} and ${this.traitStatements[1].text}`
-				+ `\n- ${this.traitStatements[2].text} and ${this.traitStatements[3].text}`;
+		return `${this.actionText} if either are true, unless both are:`
+			+ `\n- ${this.traitStatements[0].text} and ${this.traitStatements[1].text}`
+			+ `\n- ${this.traitStatements[2].text} and ${this.traitStatements[3].text}`;
 	}
 }
