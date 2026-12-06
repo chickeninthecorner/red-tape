@@ -29,7 +29,7 @@ export class Flash extends Phaser.GameObjects.Container {
 				break;
 		}
 
-		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.FLASHES, frame).setScale(2).setOrigin(0.75, 0.5).setInteractive(); // block accept/reject inputs
+		this.spriteObject = scene.add.image(0, 0, ASSET_KEYS.FLASHES, frame).setScale(2).setOrigin(0.75, 0.5);
 
 		this.textObject = scene.add.text(
 			0,
