@@ -17,7 +17,11 @@ export class PreloadScene extends Phaser.Scene {
             this.load.atlas(asset.assetKey, asset.textureURL, asset.atlasURL);
         });
         this.load.font("Tengoku", "assets/fonts/Tengoku.ttf", "truetype");
-        this.load.plugin('rexbbcodetextplugin', 'https://raw.githubusercontent.com/rexrainbow/phaser3-rex-notes/master/dist/rexbbcodetextplugin.min.js', true);
+        this.load.plugin(
+            'rexbbcodetextplugin',
+            '/node_modules/phaser4-rex-plugins/dist/rexbbcodetextplugin.min.js',
+            true
+        ); // UMD
     }
 
     create() {

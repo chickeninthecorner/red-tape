@@ -20,8 +20,8 @@ const gameConfig = {
   },
   backgroundColor: '#17183B',
   fps: {
-        target: 60,
-        forceSetTimeOut: true
+    target: 60,
+    forceSetTimeOut: true
   },
 };
 
