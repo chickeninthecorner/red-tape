@@ -60,10 +60,10 @@ export class RuleList extends Phaser.GameObjects.Container {
 	held = false;
 	holdOriginY = 0;
 
-	constructor(scene, x, y, tutorial = false) {
+	constructor(scene, x, y, isTutorialMode = false) {
 		super(scene, x, y);
 		this.scene = scene;
-		this.tutorial = tutorial
+		this.isTutorialMode = isTutorialMode
 
 		this.textObject = this.scene.add.rexBBCodeText(
 			0,
@@ -150,7 +150,7 @@ export class RuleList extends Phaser.GameObjects.Container {
 		let weightsIndex = 0;
 		const effectiveRuleTypes = [...this.RULE_TYPES];
 		let effectiveWeights;
-		if (!this.tutorial) {
+		if (!this.isTutorialMode) {
 			while (difficulty >= this.RULE_TYPES_DIFFICULTY_RANGES[weightsIndex]) {
 				weightsIndex += 1;
 			}
@@ -226,7 +226,7 @@ export class RuleList extends Phaser.GameObjects.Container {
 	get text() {
 		let result
 
-		if (!this.tutorial) {
+		if (!this.isTutorialMode) {
 			if (this.ruleCount < 3) {
 				result = "The timer starts after you choose correctly. Get a high score!\n\n";
 			}
@@ -241,7 +241,7 @@ export class RuleList extends Phaser.GameObjects.Container {
 				+ "\n1. Follow the first rule from bottom to top that applies."
 				+ "\n2. New rules will be added to the bottom of this list."
 				+ "\n3. In tutorial mode, there is no timer."
-				+ "\n\nScore 150 (or hold the top-left button) to exit the tutorial.\n\n";
+				+ "\n\nHold the back button once you're ready!\n\n";
 		}
 
 		for (let i = 0; i < this.ruleCount; i++) {

@@ -119,6 +119,6 @@ export class MainScene extends Phaser.Scene {
 		this.objects.push(this.loadingFrameObject);
 
 		await this.loadingFrameObject.finished;
-		this.scene.start(SCENE_KEYS.TUTORIAL_SCENE);
+		this.scene.start(SCENE_KEYS.GAME_SCENE, { isTutorialMode: true });
 	}
 }

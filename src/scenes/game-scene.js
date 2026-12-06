@@ -28,7 +28,7 @@ export class GameScene extends Phaser.Scene {
     scoreTextObject;
     progressBarObject;
     currentItemObject;
-    timerDisabled;
+    isTutorialMode;
 
     constructor() {
         super({
@@ -36,7 +36,7 @@ export class GameScene extends Phaser.Scene {
         });
     }
 
-    init({ timerDisabled = false }) {
+    init({ isTutorialMode = false }) {
         this.objects = [];
 
         this.itemIndex = 0;
@@ -44,7 +44,7 @@ export class GameScene extends Phaser.Scene {
         this.corrects = 0;
         this.wrongs = 0;
         this.score = 0;
-        this.timerDisabled = timerDisabled;
+        this.isTutorialMode = isTutorialMode;
     }
 
     /**
@@ -60,7 +60,7 @@ export class GameScene extends Phaser.Scene {
 
         this.add.image(this.scale.width / 2, this.scale.height / 2, ASSET_KEYS.BACKGROUND).setScale(2).setDepth(0);
 
-        this.ruleListObject = new GameObjects.RuleList(this, this.scale.width / 2 + 32, 32).setDepth(2);
+        this.ruleListObject = new GameObjects.RuleList(this, this.scale.width / 2 + 32, 32, this.isTutorialMode).setDepth(2);
         this.ruleListObject.addRule();
         this.add.existing(this.ruleListObject);
         this.objects.push(this.ruleListObject);
@@ -71,7 +71,7 @@ export class GameScene extends Phaser.Scene {
             callback: this.onTimerComplete,
             callbackScope: this,
         });
-        this.timerTextObject = this.add.text(64 + 256, 32, this.timer.getRemainingSeconds(), { fontFamily: "Tengoku", fontSize: 48, color: "#0E0F23" }).setOrigin(0.5, 0);
+        this.timerTextObject = this.add.text(64 + 256, 32, '--.-', { fontFamily: "Tengoku", fontSize: 48, color: "#0E0F23" }).setOrigin(0.5, 0);
 
         this.itemIndexTextObject = this.add.text(this.scale.width / 4, 176, `Item #${this.itemIndex}`, { fontFamily: "Tengoku", fontSize: 36, color: "#86615C" }).setOrigin(0.5).setDepth(1);
         this.createNewItem();
@@ -108,8 +108,10 @@ export class GameScene extends Phaser.Scene {
         else {
             digits = 1;
         }
-        this.timerTextObject.text = (remainingTime / 1000).toFixed(digits);
-        this.progressBarObject.setScale(1 * remainingTime / this.MAX_TIME, 1);
+        if (!this.timer.paused) {
+            this.timerTextObject.text = (remainingTime / 1000).toFixed(digits);
+            this.progressBarObject.setScale(1 * remainingTime / this.MAX_TIME, 1);
+        }
 
         // resets scale increase after scoring
         this.scoreTextObject.scale = this.scoreTextObject.scale - (this.scoreTextObject.scale - 1) * this.SCORE_TEXT_OBJECT_SCALE_LERP;
@@ -137,7 +139,7 @@ export class GameScene extends Phaser.Scene {
 
             let bonusScore;
             if (this.timer.paused) {
-                this.timer.paused = false;
+                this.timer.paused = this.isTutorialMode;
                 bonusScore = 0;
             }
             else {
