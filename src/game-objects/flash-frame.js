@@ -52,7 +52,7 @@ export class Flash extends Phaser.GameObjects.Container {
 	}
 
 	update(time, delta) {
-		this.alpha = this.timer.getRemaining() / this.DURATION;
+		this.alpha = this.timer.getRemaining() / this.DURATION * 0.8;
 	}
 
 	onTimerComplete() {
