@@ -1,18 +1,6 @@
-import {
-    Item,
-    AcceptButton,
-    RejectButton,
-    Flash,
-    RuleList,
-    LoadingFrame,
-    MiniRestartButton
-} from '../game-objects/custom-objects.js';
-import {
-    SCENE_KEYS
-} from '../common/scene-keys.js';
-import {
-    ASSET_KEYS
-} from '../common/assets.js';
+import * as GameObjects from '../game-objects/index.js';
+import { SCENE_KEYS } from '../common/scene-keys.js';
+import { ASSET_KEYS } from '../common/assets.js';
 
 export class TutorialScene extends Phaser.Scene {
     MAX_RULES = 6;
@@ -58,13 +46,13 @@ export class TutorialScene extends Phaser.Scene {
      * @returns {void}
      */
     create() {
-        this.loadingFrameObject = new LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "out").setDepth(99);
+        this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "out").setDepth(99);
         this.add.existing(this.loadingFrameObject);
         this.objects.push(this.loadingFrameObject);
 
         this.add.image(this.scale.width / 2, this.scale.height / 2, ASSET_KEYS.BACKGROUND).setScale(2).setDepth(0);
 
-        this.ruleListObject = new RuleList(this, this.scale.width / 2 + 32, 32, true).setDepth(2);
+        this.ruleListObject = new GameObjects.RuleList(this, this.scale.width / 2 + 32, 32, true).setDepth(2);
         this.ruleListObject.addRule();
         this.add.existing(this.ruleListObject);
         this.objects.push(this.ruleListObject);
@@ -82,11 +70,11 @@ export class TutorialScene extends Phaser.Scene {
         }).setOrigin(0.5).setDepth(1);
         this.createNewItem();
 
-        this.acceptButtonObject = new AcceptButton(this, 468, 624).setDepth(2);
+        this.acceptButtonObject = new GameObjects.AcceptButton(this, 468, 624).setDepth(2);
         this.add.existing(this.acceptButtonObject);
         this.objects.push(this.acceptButtonObject);
 
-        this.rejectButtonObject = new RejectButton(this, 172, 624).setDepth(2);
+        this.rejectButtonObject = new GameObjects.RejectButton(this, 172, 624).setDepth(2);
         this.add.existing(this.rejectButtonObject);
         this.objects.push(this.rejectButtonObject);
 
@@ -100,7 +88,7 @@ export class TutorialScene extends Phaser.Scene {
         this.add.image(this.scale.width / 4 - 512 / 2, 96, ASSET_KEYS.PROGRESS_BAR_BACKGROUND).setOrigin(0).setDepth(2);
         this.progressBarObject = this.add.image(this.scale.width / 4 - 512 / 2, 96, ASSET_KEYS.PROGRESS_BAR).setOrigin(0).setDepth(2);
 
-        this.miniRestartButtonObject = new MiniRestartButton(this, 64, 32, this.goBack);
+        this.miniRestartButtonObject = new GameObjects.MiniRestartButton(this, 64, 32, this.goBack);
         this.add.existing(this.miniRestartButtonObject);
         this.objects.push(this.miniRestartButtonObject);
     }
@@ -129,11 +117,11 @@ export class TutorialScene extends Phaser.Scene {
             if (this.corrects % this.CORRECTS_NEEDED_PER_RULE == 0) {
                 if (this.ruleListObject.ruleCount == this.MAX_RULES) {
                     this.ruleListObject.spliceRule(1);
-                    const flash = new Flash(this, this.scale.width / 4, this.scale.height / 2, "modifiedRules").setDepth(3);
+                    const flash = new GameObjects.Flash(this, this.scale.width / 4, this.scale.height / 2, "modifiedRules").setDepth(3);
                     this.add.existing(flash);
                     this.objects.push(flash);
                 } else {
-                    const flash = new Flash(this, this.scale.width / 4, this.scale.height / 2, "newRule").setDepth(3);
+                    const flash = new GameObjects.Flash(this, this.scale.width / 4, this.scale.height / 2, "newRule").setDepth(3);
                     this.add.existing(flash);
                     this.objects.push(flash);
                 }
@@ -150,7 +138,7 @@ export class TutorialScene extends Phaser.Scene {
         } else {
             this.wrongs += 1;
 
-            const flash = new Flash(this, this.scale.width / 4, this.scale.height / 2, "wrong").setDepth(3);
+            const flash = new GameObjects.Flash(this, this.scale.width / 4, this.scale.height / 2, "wrong").setDepth(3);
             this.add.existing(flash);
             this.objects.push(flash);
 
@@ -177,13 +165,13 @@ export class TutorialScene extends Phaser.Scene {
 
         this.correctAction = this.ruleListObject.getCorrectAction(this.color, this.number, this.letter);
 
-        this.currentItemObject = new Item(this, this.scale.width / 4, this.scale.height / 2, this.color, this.number, this.letter).setDepth(1);
+        this.currentItemObject = new GameObjects.Item(this, this.scale.width / 4, this.scale.height / 2, this.color, this.number, this.letter).setDepth(1);
         this.add.existing(this.currentItemObject);
         this.objects.push(this.currentItemObject);
     }
 
     goBack() {
-        this.loadingFrameObject = new LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.MAIN_SCENE).setDepth(99);
+        this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.MAIN_SCENE).setDepth(99);
         this.add.existing(this.loadingFrameObject);
         this.objects.push(this.loadingFrameObject);
     }

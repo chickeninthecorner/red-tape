@@ -1,4 +1,4 @@
-import { GenericButton, Flash, LoadingFrame } from '../game-objects/custom-objects.js';
+import * as GameObjects from '../game-objects/index.js';
 import { SCENE_KEYS } from '../common/scene-keys.js';
 import { ASSET_KEYS } from '../common/assets.js';
 
@@ -75,7 +75,7 @@ export class LoseScene extends Phaser.Scene {
 			},
 		).setOrigin(0.5, 0);
 
-		const restartButton = new GenericButton(
+		const restartButton = new GameObjects.GenericButton(
 			this,
 			this.scale.width / 2,
 			statsTextObject.y + statsTextObject.displayHeight + 64,
@@ -86,7 +86,7 @@ export class LoseScene extends Phaser.Scene {
 		this.add.existing(restartButton);
 		this.objects.push(restartButton);
 
-		const flash = new Flash(this, this.scale.width, this.scale.height / 2, "lose").setDepth(3).setScale(2);
+		const flash = new GameObjects.Flash(this, this.scale.width, this.scale.height / 2, "lose").setDepth(3).setScale(2);
 		this.add.existing(flash);
 		this.objects.push(flash);
 
@@ -98,7 +98,7 @@ export class LoseScene extends Phaser.Scene {
 	}
 
 	prepareRestart() {
-		this.loadingFrameObject = new LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
 	}

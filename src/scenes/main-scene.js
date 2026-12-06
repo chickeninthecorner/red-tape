@@ -1,4 +1,4 @@
-import { GenericButton, LoadingFrame } from '../game-objects/custom-objects.js';
+import * as GameObjects from '../game-objects/index.js';
 import { SCENE_KEYS } from '../common/scene-keys.js';
 import { ASSET_KEYS } from '../common/assets.js';
 
@@ -25,7 +25,7 @@ export class MainScene extends Phaser.Scene {
 	 * @returns {void}
 	 */
 	create() {
-		this.loadingFrameObject = new LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "out").setDepth(99);
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "out").setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
 
@@ -73,7 +73,7 @@ export class MainScene extends Phaser.Scene {
 			},
 		).setOrigin(0.5, 0);
 
-		const playButton = new GenericButton(
+		const playButton = new GameObjects.GenericButton(
 			this,
 			this.scale.width * 2 / 5,
 			authorTextObject.y + authorTextObject.displayHeight + 64,
@@ -86,7 +86,7 @@ export class MainScene extends Phaser.Scene {
 		this.add.existing(playButton);
 		this.objects.push(playButton);
 
-		const tutorialButton = new GenericButton(
+		const tutorialButton = new GameObjects.GenericButton(
 			this,
 			this.scale.width * 4 / 5,
 			authorTextObject.y + authorTextObject.displayHeight + 64,
@@ -105,13 +105,13 @@ export class MainScene extends Phaser.Scene {
 	}
 
 	prepareStart() {
-		this.loadingFrameObject = new LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
 	}
 
 	prepareTutorial() {
-		this.loadingFrameObject = new LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.TUTORIAL_SCENE).setDepth(99);
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.TUTORIAL_SCENE).setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
 	}
