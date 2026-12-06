@@ -104,15 +104,21 @@ export class MainScene extends Phaser.Scene {
 		this.objects.forEach(object => object.update());
 	}
 
-	prepareStart() {
-		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
+	async prepareStart() {
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in").setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
+
+		await this.loadingFrameObject.finished;
+		this.scene.start(SCENE_KEYS.GAME_SCENE);
 	}
 
-	prepareTutorial() {
-		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.TUTORIAL_SCENE).setDepth(99);
+	async prepareTutorial() {
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in").setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
+
+		await this.loadingFrameObject.finished;
+		this.scene.start(SCENE_KEYS.TUTORIAL_SCENE);
 	}
 }

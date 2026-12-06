@@ -11,19 +11,22 @@ export class LoadingFrame extends Phaser.GameObjects.Sprite {
 	DURATION = 0.25 * 1000;
 	MAX_DISPLACEMENT = 720;
 
-	constructor(scene, x, y, loadType, nextScene) {
+	constructor(scene, x, y, loadType) {
 		super(scene, x, y, ASSET_KEYS.LOADING_FRAME);
 		this.scene = scene
 		this.initialY = y;
 		this.loadType = loadType;
-		this.nextScene = nextScene;
 
 		this.setInteractive(); // block accept/reject inputs
 
-		this.timer = this.scene.time.addEvent({
-			delay: this.DURATION,
-			callback: this.onTimerComplete,
-			callbackScope: this
+		this.finished = new Promise((resolve) => {
+			this.timer = this.scene.time.addEvent({
+				delay: this.DURATION,
+				callback: () => {
+					this.onTimerComplete();
+					resolve(1);
+				}
+			});
 		});
 
 		this.update();
@@ -43,10 +46,7 @@ export class LoadingFrame extends Phaser.GameObjects.Sprite {
 		const index = this.scene.objects.indexOf(this);
 		this.scene.objects.splice(index, 1);
 
-		if (this.loadType == "in") {
-			this.scene.scene.start(this.nextScene);
-		}
-		else {
+		if (this.loadType == "out") {
 			this.destroy();
 		}
 	}

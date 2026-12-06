@@ -97,9 +97,12 @@ export class LoseScene extends Phaser.Scene {
 		this.objects.forEach(object => object.update());
 	}
 
-	prepareRestart() {
-		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
+	async prepareRestart() {
+		this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in").setDepth(99);
 		this.add.existing(this.loadingFrameObject);
 		this.objects.push(this.loadingFrameObject);
+
+		await this.loadingFrameObject.finished;
+		this.scene.start(SCENE_KEYS.MAIN_SCENE);
 	}
 }
