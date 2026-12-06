@@ -3,6 +3,7 @@ import { ASSET_KEYS } from '../common/assets.js';
 
 export class GenericButton extends Phaser.GameObjects.Container {
 	MAX_SCALE = 1.05;
+	MIN_SCALE = 0.8;
 	LERP = 0.2;
 
 	constructor(scene, x, y, text, fn) {
@@ -33,14 +34,15 @@ export class GenericButton extends Phaser.GameObjects.Container {
 
 	update() {
 		if (this.hovered) {
-			this.spriteObject.setScale((this.MAX_SCALE - this.scale) * this.LERP + this.scale);
+			this.setScale((this.MAX_SCALE - this.scale) * this.LERP + this.scale);
 		}
 		else {
-			this.spriteObject.setScale((1 - this.scale) * this.LERP + this.scale);
+			this.setScale((1 - this.scale) * this.LERP + this.scale);
 		}
 	}
 
 	press() {
+		this.setScale(this.MIN_SCALE);
 		this.disableInteractive();
 
 		this.fn.call(this.scene);
