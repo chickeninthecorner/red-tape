@@ -22,7 +22,7 @@ export class MiniRestartButton extends Phaser.GameObjects.Container {
 
 	update() {
 		if (this.pressed) {
-			const increase = 0.1 / Math.pow(1 + this.progress, 4)
+			const increase = 0.15 / Math.pow(1 + this.progress, 4)
 			this.progress = Math.min(this.progress + increase, 1.0);
 			if (this.progress == 1.0) {
 				this.frozen = true;

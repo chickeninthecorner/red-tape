@@ -28,6 +28,7 @@ export class GameScene extends Phaser.Scene {
     scoreTextObject;
     progressBarObject;
     currentItemObject;
+    timerDisabled;
 
     constructor() {
         super({
@@ -35,7 +36,7 @@ export class GameScene extends Phaser.Scene {
         });
     }
 
-    init() {
+    init({ timerDisabled = false }) {
         this.objects = [];
 
         this.itemIndex = 0;
@@ -43,6 +44,7 @@ export class GameScene extends Phaser.Scene {
         this.corrects = 0;
         this.wrongs = 0;
         this.score = 0;
+        this.timerDisabled = timerDisabled;
     }
 
     /**
@@ -87,7 +89,7 @@ export class GameScene extends Phaser.Scene {
         this.add.image(this.scale.width / 4 - 512 / 2, 96, ASSET_KEYS.PROGRESS_BAR_BACKGROUND).setOrigin(0).setDepth(2);
         this.progressBarObject = this.add.image(this.scale.width / 4 - 512 / 2, 96, ASSET_KEYS.PROGRESS_BAR).setOrigin(0).setDepth(2);
 
-        this.miniRestartButtonObject = new GameObjects.MiniRestartButton(this, 64, 32, this.prepareRestart);
+        this.miniRestartButtonObject = new GameObjects.MiniRestartButton(this, 64, 32, this.goBack);
         this.add.existing(this.miniRestartButtonObject);
         this.objects.push(this.miniRestartButtonObject);
     }
@@ -212,8 +214,8 @@ export class GameScene extends Phaser.Scene {
         this.scene.start(SCENE_KEYS.LOSE_SCENE, { score: this.score, corrects: this.corrects, wrongs: this.wrongs });
     }
 
-    prepareRestart() {
-        this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.GAME_SCENE).setDepth(99);
+    goBack() {
+        this.loadingFrameObject = new GameObjects.LoadingFrame(this, this.scale.width / 2, this.scale.height / 2, "in", SCENE_KEYS.MAIN_SCENE).setDepth(99);
         this.add.existing(this.loadingFrameObject);
         this.objects.push(this.loadingFrameObject);
     }
